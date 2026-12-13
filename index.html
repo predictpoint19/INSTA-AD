@@ -1,71 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PREDICT POINT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PREDICT POINT AD</title>
 
-    <link rel="stylesheet" href="style.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #080d18;
+    font-family: Arial, sans-serif;
+    color: white;
+    padding: 20px;
+}
+
+.loader-screen {
+    position: fixed;
+    inset: 0;
+    background: #080d18;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.5s;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.spinner {
+    width: 55px;
+    height: 55px;
+    border: 4px solid #26364c;
+    border-top: 4px solid #229ED9;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: auto auto 18px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loader-content p {
+    color: #aab8ca;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.container {
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+    background: #111c2e;
+    border: 1px solid #26364c;
+    border-radius: 22px;
+    padding: 35px 25px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+    animation: appear 0.7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #229ED9;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #aab8ca;
+    margin-bottom: 28px;
+}
+
+.join-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #229ED9, #1478b8);
+    border-radius: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 20px rgba(34,158,217,0.25);
+    transition: 0.3s;
+}
+
+.join-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(34,158,217,0.4);
+}
+
+.redirect-text {
+    margin-top: 22px;
+    color: #91a2b8;
+    font-size: 13px;
+}
+
+#countdown {
+    color: #229ED9;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 11px;
+    color: #65758b;
+}
+
+</style>
 </head>
 
 <body>
 
-    <div class="card">
+<!-- LOADING SCREEN -->
+<div class="loader-screen" id="loader">
+    <div class="loader-content">
+        <div class="spinner"></div>
+        <p>PLEASE WAIT...</p>
+    </div>
+</div>
 
-        <h1>PREDICT POINT</h1>
+<!-- MAIN CONTENT -->
+<div class="container">
 
-        <img src="PREDICT POINT LOGO.png" class="logo" alt="PREDICT POINT Logo">
+    <!-- CHANGE YOUR LOGO -->
+    <img src="logo.png" class="logo" alt="Channel Logo">
 
-        <p>
-            Official Telegram Channel
-        </p>
+    <!-- CHANGE CHANNEL NAME -->
+    <h1>TRADE 4 SALT</h1>
 
-        <a class="btn"
-           href="https://t.me/+-LASlF6daGsyN2U1"
-           target="_blank"
-           rel="noopener noreferrer">
+    <p class="subtitle">
+        Welcome to our Telegram Community
+    </p>
 
-            🚀 JOIN TELEGRAM FOR FULL VIDEOS
+    <!-- CHANGE TELEGRAM LINK -->
+    <a href="https://t.me/+pEEhSWHXl4xiZmFl"
+       class="join-btn"
+       id="joinButton">
+       ✈ JOIN TELEGRAM
+    </a>
 
-        </a>
-
-        <div class="countdown">
-
-            Auto Open In
-
-            <span id="t">10</span>
-
-            Seconds
-
-        </div>
-
-        <div class="contacts">
-
-            <a href="https://t.me/predictpoint"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                💬 Telegram Contact
-
-            </a>
-
-            |
-
-            <a href="https://wa.me/916371194227"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                📱 WhatsApp
-
-            </a>
-
-        </div>
-
+    <div class="redirect-text">
+        Redirecting in <span id="countdown">10</span> seconds
     </div>
 
-    <script src="script.js"></script>
+    <div class="footer">
+        POWERED BY T4S
+    </div>
+
+</div>
+
+<script>
+
+// YOUR TELEGRAM LINK
+const telegramLink = "https://t.me/+pEEhSWHXl4xiZmFl";
+
+// COUNTDOWN
+let seconds = 10;
+
+const countdown = document.getElementById("countdown");
+const loader = document.getElementById("loader");
+
+let redirectTimer;
+
+function redirectTelegram() {
+    window.location.href = telegramLink;
+}
+
+// LOADING SCREEN
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+        loader.style.opacity = "0";
+
+        setTimeout(function() {
+            loader.style.display = "none";
+        }, 500);
+
+    }, 1200);
+
+});
+
+// AUTOMATIC REDIRECT
+redirectTimer = setInterval(function() {
+
+    seconds--;
+
+    countdown.textContent = seconds;
+
+    if(seconds <= 0) {
+        clearInterval(redirectTimer);
+        redirectTelegram();
+    }
+
+}, 1000);
+
+// MANUAL BUTTON CLICK
+document.getElementById("joinButton")
+.addEventListener("click", function(event) {
+
+    event.preventDefault();
+
+    clearInterval(redirectTimer);
+
+    redirectTelegram();
+
+});
+
+</script>
 
 </body>
-
 </html>
